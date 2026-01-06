@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerai Shofi Syar'i</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+
+<body>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fffaf5;
+            color: #5a3e2b;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+        }
+
+        .hero-content {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            height: 70px;
+            border-radius: 50%;
+        }
+
+        nav {
+            background-color: #2d3436;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #2d3436;
+                padding: 1rem 5%;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+        }
+
+        header.scrolled nav a {
+            color: #5a3e2b;
+        }
+
+        nav a:hover {
+            color: #f4d6b8;
+        }
+
+
+
+        #home {
+            position: relative;
+        }
+
+
+
+        .home-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 90%;
+            max-width: 600px;
+            z-index: 10;
+        }
+
+
+        #home img {
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            filter: brightness(0.9);
+            border-radius: 0 0 30px 30px;
+            transition: transform 0.8s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        #home img:hover {
+            transform: scale(1.03);
+        }
+
+        .home-text h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+        }
+
+        .home-text p {
+            font-size: 1.3rem;
+        }
+
+
+
+
+
+        .container-home {
+            margin: 80px auto;
+            padding: 40px 5%;
+            max-width: 1200px;
+            background-color: #f9f4ef;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 85px;
+            width: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .logo img {
+                height: 55px;
+                width: 55px;
+            }
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00b894;
+        }
+
+        .menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(45, 52, 54, 0.8), rgba(45, 52, 54, 0.8)), url('https://images.unsplash.com/photo-1581775259526-12211114d611?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+
+        .btn {
+            background-color: #00b894;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            margin: 0 0.5rem;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 700px;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn.secondary {
+            background-color: #fdcb6e;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .tentang {
+            padding: 5rem 5%;
+            text-align: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tentang h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #2d3436;
+        }
+
+        .tentang p {
+            line-height: 1.6;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .kategori-produk {
+            padding: 5rem 5%;
+            background-color: #f8f9fa;
+        }
+
+        .kategori-produk h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #2d3436;
+        }
+
+        .kategori-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .kategori-card {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .kategori-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .kategori-foto {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .kategori-teks {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .kategori-teks h3 {
+            font-size: 1.5rem;
+            color: #2d3436;
+            margin-bottom: 1rem;
+        }
+
+        .kategori-teks .subjudul {
+            color: #00b894;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .kategori-teks p {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .kategori-teks .harga {
+            font-weight: bold;
+            color: #d63031;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-produk {
+            padding: 5rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .detail-produk h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #2d3436;
+        }
+
+        .detail-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .detail-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .detail-card h4 {
+            color: #2d3436;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-card .harga-detail {
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        .kategori-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kategori-teks {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .kategori-teks .btn {
+            margin-top: auto;
+        }
+
+
+        .kontak {
+            padding: 5rem 5%;
+            text-align: center;
+            background-color: #2d3436;
+            color: white;
+        }
+
+        .kontak h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .kontak p {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .kontak .jam-buka {
+            font-weight: bold;
+            color: #00b894;
+            margin: 1rem 0;
+        }
+
+
+        #detail .detail-card {
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        #detail .detail-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: contain;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+        }
+
+        #detail .detail-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: #2d3436;
+        }
+
+        #detail .detail-card p {
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 0.4rem;
+        }
+
+        #detail .harga-detail {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #d63031;
+            margin-bottom: 0.6rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #00b894, #019875);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0, 184, 148, 0.35);
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 184, 148, 0.45);
+            background: linear-gradient(135deg, #019875, #00b894);
+        }
+
+        .btn.secondary {
+            background: linear-gradient(135deg, #fdcb6e, #f5b041);
+            color: #2d3436;
+            box-shadow: 0 6px 15px rgba(253, 203, 110, 0.4);
+        }
+
+        .btn.secondary:hover {
+            background: linear-gradient(135deg, #f5b041, #fdcb6e);
+            box-shadow: 0 10px 25px rgba(253, 203, 110, 0.5);
+        }
+
+
+        @media (max-width: 768px) {
+            #detail .detail-card img {
+                height: 110px;
+            }
+
+            #detail .detail-card h4 {
+                font-size: 0.95rem;
+            }
+
+            #detail .detail-card p {
+                font-size: 0.8rem;
+            }
+        }
+
+        #detail-cadar+.detail-container {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.8rem;
+        }
+
+        #detail-cadar+.detail-container .detail-card {
+            padding: 1.2rem;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        #detail-cadar+.detail-container img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+        }
+
+        #detail-cadar+.detail-container h4 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        #detail-cadar+.detail-container .harga-detail {
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        #detail-cadar {
+            margin-bottom: 2rem;
+        }
+
+        #detail-cadar+.detail-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        #detail-cadar+.detail-container .detail-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem;
+            border-radius: 14px;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .cadar-img {
+            background-color: #f5f6f7;
+            border-radius: 10px;
+            padding: 12px;
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.8rem;
+        }
+
+        .cadar-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+
+        #detail-cadar+.detail-container h4 {
+            font-size: 0.95rem;
+            text-align: center;
+            margin-bottom: 0.4rem;
+            min-height: 38px;
+        }
+
+        #detail-cadar+.detail-container .harga-detail {
+            text-align: center;
+            font-size: 0.95rem;
+            margin-top: auto;
+        }
+
+        .footer {
+            background-color: #212529;
+            color: #ffffff;
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .footer-about img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .footer-links h4,
+        .footer-kontak h4 {
+            margin-bottom: 1rem;
+            color: #00b894;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #00b894;
+        }
+
+        .footer-kontak p {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: #2d3436;
+                padding: 1rem 5%;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn {
+                display: block;
+                margin: 0.5rem 0;
+            }
+        }
+
+        section {
+            margin-bottom: 5rem;
+        }
+
+        .detail-produk .detail-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            align-items: stretch;
+        }
+
+        .detail-produk .detail-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem;
+            border-radius: 14px;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .detail-produk .detail-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+        }
+
+        .detail-produk h4 {
+            font-size: 0.95rem;
+            text-align: center;
+            margin-bottom: 0.4rem;
+            min-height: 38px;
+        }
+
+        .detail-produk .harga-detail {
+            text-align: center;
+            font-size: 0.95rem;
+            margin-top: auto;
+            color: #d63031;
+            font-weight: bold;
+        }
+
+
+        .detail-produk h2 {
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .detail-produk h2:first-child {
+            margin-top: 0;
+        }
+
+        #detail-herbal+.detail-container .detail-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+        }
+
+        #detail-herbal {
+            margin-bottom: 2.5rem;
+        }
+
+        #detail-herbal+.detail-container {
+            margin-bottom: 5rem;
+        }
+
+        .kategori-produk {
+            text-align: center;
+        }
+
+        #detail-risol~.detail-container .detail-card,
+        #detail-herbal~.detail-container .detail-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: flex-start;
+        }
+
+        .testimoni-herbal {
+            padding: 5rem 5%;
+            background: #cad5d2;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .testimoni-herbal .herbal-chat-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            align-items: center;
+        }
+
+        .testimoni-herbal .herbal-chat {
+            background: #1f2a33;
+            color: white;
+            padding: 14px 16px 22px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+
+        @media (max-width: 768px) {
+            section {
+                margin-bottom: 3.5rem;
+            }
+
+            section h2 {
+                margin-bottom: 2rem;
+            }
+
+            .detail-produk h2 {
+                margin-top: 3.5rem;
+            }
+        }
+
+        .animate {
+            opacity: 0;
+            transform: translateY(40px) scale(0.98);
+            transition: all 0.8s ease;
+        }
+
+        .animate.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+
+        .fade-left {
+            transform: translateX(-60px);
+        }
+
+        .fade-right {
+            transform: translateX(60px);
+        }
+
+        .fade-left.show,
+        .fade-right.show {
+            transform: translateX(0);
+        }
+
+
+        .stagger {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .stagger.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate.show {
+            animation: pop 0.6s ease;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .kategori-produk {
+            background: linear-gradient(180deg, #fffaf5, #f1f2f6);
+        }
+
+
+        .detail-card img {
+            transition: 0.4s ease;
+        }
+
+        .detail-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .detail-produk .detail-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-bottom: 5rem;
+        }
+
+        .detail-produk .detail-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: flex-start;
+            padding: 1rem;
+            width: 220px;
+            border-radius: 14px;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .detail-produk .detail-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            transition: transform 0.4s ease;
+        }
+
+        .detail-produk .detail-card:hover img {
+            transform: scale(1.08);
+        }
+        .detail-produk h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+            min-height: 38px;
+        }
+
+        .detail-produk .harga-detail {
+            text-align: center;
+            font-size: 0.95rem;
+            margin-top: auto;
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        #detail-herbal .detail-container {
+            justify-content: center;
+        }
+
+        @media (max-width: 768px) {
+            .detail-produk .detail-card {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .detail-produk .detail-card {
+                width: 100%;
+            }
+
+            .detail-produk .detail-card img {
+                height: 160px;
+            }
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+        }
+
+        .detail-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.6s ease;
+        }
+
+        .fade-up.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        .testimoni-chat {
+            padding: 5rem 5%;
+            background: #f1f2f6;
+        }
+
+        .testimoni-chat h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #2d3436;
+        }
+
+        .chat-wrapper {
+            max-width: 420px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-bubble {
+            background: #1f2a33;
+            color: #fff;
+            padding: 14px 16px 22px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+            position: relative;
+        }
+
+        .chat-bubble::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 18px;
+            border-width: 8px 8px 0;
+            border-style: solid;
+            border-color: #1f2a33 transparent;
+        }
+
+        .chat-time {
+            position: absolute;
+            bottom: 6px;
+            right: 12px;
+            font-size: 11px;
+            color: #b2bec3;
+        }
+
+
+        @media (max-width: 480px) {
+            .chat-wrapper {
+                max-width: 100%;
+            }
+        }
+
+        .testimoni-cadar {
+            padding: 5rem 5%;
+            background: #fffaf5;
+        }
+
+        .testimoni-cadar h2 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #5a3e2b;
+        }
+
+        .cadar-chat-wrapper {
+            max-width: 520px;
+            margin: auto;
+        }
+
+        .cadar-chat {
+            background: #2f3e46;
+            color: #ffffff;
+            padding: 18px 20px 26px;
+            border-radius: 18px;
+            font-size: 14px;
+            line-height: 1.7;
+            position: relative;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .cadar-chat::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 22px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #2f3e46 transparent;
+        }
+
+        .cadar-time {
+            position: absolute;
+            bottom: 8px;
+            right: 16px;
+            font-size: 11px;
+            color: #dcdcdc;
+        }
+
+        .cadar-chat-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        @media (max-width: 480px) {
+            .cadar-chat {
+                font-size: 13px;
+            }
+        }
+
+        .herbal-chat.customer {
+            background: #a8c2b6;
+            color: #ffffff;
+            align-self: flex-start;
+            border-radius: 14px;
+            border-bottom-left-radius: 4px;
+            padding: 14px 16px 24px;
+            font-size: 14px;
+            line-height: 1.6;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+
+        .testimoni-herbal {
+            background: #cad5d2;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin-top: 4rem;
+            margin-bottom: 6rem;
+            font-family: Arial, sans-serif;
+        }
+
+        .testimoni-herbal h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2e493d;
+        }
+
+        .chat {
+            background: #1f2a33;
+            color: white;
+            max-width: 75%;
+            padding: 12px 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            position: relative;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .chat span {
+            color: #ddd;
+        }
+    </style>
+    <nav>
+        <div class="logo">
+            <img src="logo.jpeg" alt="Logo Gerai Shofi Syar'i">
+        </div>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#beranda">Beranda</a>
+            <a href="#tentang">Tentang</a>
+            <a href="#produk">Produk</a>
+            <a href="#detail">Detail Produk</a>
+            <a href="#kontak">Kontak</a>
+        </div>
+        <div class="menu-btn" id="menuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+
+    </nav>
+
+    <section class="hero" id="beranda">
+        <img src="background.jpeg" alt="Background Hero" class="hero-img">
+
+        <div class="hero-content">
+            <h1>Gerai Shofi Syar'i</h1>
+            <p>Tempat belanja satu atap untuk kebutuhan fashion, camilan, dan kesehatan keluarga Anda!</p>
+            <div>
+                <a href="#produk" class="btn">Lihat Semua Produk</a>
+                <a href="#kontak" class="btn secondary">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="tentang" id="tentang">
+        <h2>Tentang Kami</h2>
+        <p>Kami menyediakan produk berkualitas mulai dari cadar dengan desain elegan dan bahan nyaman, risol lezat
+            yang dibuat dengan tangan, hingga obat herbal alami yang diformulasikan untuk mendukung kesehatan
+            tubuh. Semua produk kami diproduksi dengan standar tinggi untuk memberikan kepuasan dan manfaat terbaik bagi
+            Anda.</p>
+    </section>
+
+
+    <section class="kategori-produk" id="produk">
+        <h2>Produk Kami</h2>
+        <div class="kategori-container">
+
+            <div class="kategori-card">
+                <img src="koleksi purdah yaman.jpeg" alt="Cadar Elegan" class="kategori-foto">
+                <div class="kategori-teks">
+                    <h3>Cadar Premium</h3>
+                    <p class="subjudul">Fashion Muslimah Elegan</p>
+                    <p>Dibuat dari bahan  yang lembut di kulit, dengan berbagai model.</p>
+                    <p class="harga">Harga mulai dari Rp 30.000</p>
+                    <a href="#detail-cadar" class="btn">Lihat Jenis</a>
+                </div>
+            </div>
+
+
+            <div class="kategori-card">
+                <img src="risol 2.jpeg" class="kategori-foto">
+                <div class="kategori-teks">
+                    <h3>Risol </h3>
+                    <p class="subjudul">Camilan Tradisional Lezat</p>
+                    <p>In syaa Allah enak, bikin nagih dan bisa untuk stok camilan dirumah, bekal sekolah,kerja dll.</p>
+                    <p class="harga">Harga mulai dari Rp 12.000/porsi</p>
+                    <a href="#detail-risol" class="btn">Lihat Jenis</a>
+                </div>
+            </div>
+            <div class="kategori-card">
+                <img src="herbal oil.jpeg" alt="Obat Herbal" class="kategori-foto">
+                <div class="kategori-teks">
+                    <h3>Obat Herbal Alami</h3>
+                    <p class="subjudul">Solusi Kesehatan Alami</p>
+                    <p>Dibuat dari bahan herbal pilihan yang telah terbukti khasiatnya, diformulasikan untuk mengatasi
+                        berbagai masalah kesehatan seperti nyeri sendi, maag, dan meningkatkan daya tahan tubuh.</p>
+                    <p class="harga">Harga mulai dari Rp 70.000</p>
+                    <a href="#detail-herbal" class="btn">Lihat Jenis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="detail-produk animate" id="detail">
+        <h2 id="detail-cadar">Jenis Cadar Kami</h2>
+
+        <div class="detail-container">
+
+            <div class="detail-card stagger">
+                <div class="cadar-img">
+                    <img src="cadar bandana.jpeg" alt="Cadar Bandana">
+                </div>
+                <h4>Cadar Bandana</h4>
+                <p class="harga-detail">Rp 35.000</p>
+            </div>
+
+            <div class="detail-card stagger">
+                <div class="cadar-img">
+                    <img src="cadar bandana list 2 layer.jpeg" alt="Cadar Bandana List 2 Layer">
+                </div>
+                <h4>Cadar Bandana List 2 Layer</h4>
+                <p class="harga-detail">Rp 35.000</p>
+            </div>
+
+            <div class="detail-card stagger">
+                <div class="cadar-img">
+                    <img src="koleksi purdah yaman.jpeg" alt="Cadar Burdah Yaman">
+                </div>
+                <h4>Cadar Burdah Yaman</h4>
+                <p class="harga-detail">Rp 80.000</p>
+            </div>
+
+            <div class="detail-card stagger">
+                <div class="cadar-img">
+                    <img src="cadar poni kancing.jpeg" alt="Cadar Poni Kancing">
+                </div>
+                <h4>Cadar Poni Kancing</h4>
+                <p class="harga-detail">Rp 40.000</p>
+            </div>
+
+            <div class="detail-card stagger">
+                <div class="cadar-img">
+                    <img src="cadar tali list 2 layer.jpeg" alt="Cadar Tali List 2 Layer">
+                </div>
+                <h4>Cadar Tali List 2 Layer</h4>
+                <p class="harga-detail">Rp 40.000</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="testimoni-cadar animate">
+        <h2>Testimoni Cadar</h2>
+
+        <div class="cadar-chat-wrapper">
+
+            <div class="cadar-chat">
+                Bismillaah umm…<br>
+                Syukron ya cadarnya sudah ana terima jazaakillaahu khoiron 🤍<br><br>
+                Emang bagus rapi cadarnya anti umm masyaa Allaah.<br>
+                Ana dah dua kali order dan yang ketiga rehab 3 cadar ya hihi…<br>
+                Makanya ana recommend ke temen.<br>
+                Ana cocok umm barokallaahu fiik.
+                <span class="cadar-time">21.11</span>
+            </div>
+
+
+            <div class="cadar-chat">
+                Masyaa Allah cantik umm,nyaman banget dipakenya <br>dan bahan karet nya juga lembut,Alhamdulillah ana
+                cocok umm
+                syukron ya umm Insyaa Allah kl ada rezeki mau pesan lagi
+                <span class="cadar-time">14.02</span>
+            </div>
+
+
+
+        </div>
+    </section>
+    <section class="detail-produk animate" id="detail">
+        <h2 id="detail-risol" class="animate">Jenis Risol Kami</h2>
+
+        <div class="detail-container">
+            <div class="detail-card stagger">
+                <img src="risol 2.jpeg" alt="Risol Daging">
+                <h4>Risol Daging</h4>
+                <p class="harga-detail">Rp 12.000/isi 4</p>
+            </div>
+
+            <div class="detail-card stagger">
+                <img src="risol.jpeg" alt="Risol Rogut">
+                <h4>Risol Rogut</h4>
+                <p class="harga-detail">Rp 12.000/isi 4</p>
+            </div>
+
+            <div class="detail-card stagger">
+                <img src="risol mayo 2.jpeg" alt="Risol Mayo Ori">
+                <h4>Risol Mayo Ori</h4>
+                <p class="harga-detail">Rp 12.000/isi 4</p>
+            </div>
+
+            <div class="detail-card stagger">
+                <img src="risol mayo 2.jpeg" alt="Risol Mayo Pedas">
+                <h4>Risol Mayo Pedas</h4>
+                <p class="harga-detail">Rp 12.000/isi 4</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimoni-chat animate">
+        <h2>Apa Kata Pelanggan</h2>
+
+        <div class="chat-wrapper">
+            <div class="chat-bubble">
+                Umm risol mayo nya enaaaaaaak 🤤<br>
+                Akhirnya nemu risol mayo yg sesuai dgn selera aku.<br>
+                Rasanya enak gak eneg.<br>
+                Gak berlebihan mayonya.
+                <span class="chat-time">08.04</span>
+            </div>
+
+            <div class="chat-bubble">
+                kulit risol yang anti buat udah enak bgt umm. Apalagi <br>klo gorengnya agak kering dan gosong
+                dikit. Makkresss dimakannya
+                <span class="chat-time">10.21</span>
+            </div>
+
+            <div class="chat-bubble">
+                rogut ma risol mayonya enaaaaak, Maa Syaa Allah
+                <span class="chat-time">19.45</span>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="detail-produk animate" id="detail-herbal">
+        <h2 class="animate">Produk Obat Herbal Kami</h2>
+
+        <div class="detail-container">
+            <div class="detail-card stagger">
+                <img src="herbal oil.jpeg" alt="Herbal Minyak">
+                <h4>Minyak Herbal</h4>
+                <p>Terbuat dari bahan alami untuk menjaga daya tahan tubuh.</p>
+                <p class="harga-detail">Rp 70.000</p>
+            </div>
+
+            <div class="detail-card stagger">
+                <img src="sehati herbal.jpeg" alt="Sehati Herbal">
+                <h4>Sehati Herbal</h4>
+                <p>Praktis diminum, membantu menjaga kesehatan harian.</p>
+                <p class="harga-detail">Rp 70.000</p>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="testimoni-herbal">
+        <h2>Testimoni Herbal 🌿</h2>
+        <div class="herbal-chat-wrapper">
+            <div class="herbal-chat">
+                Alhamdulillah enak pak<br>
+                Dipakai untuk balur malam sebelum tidur enak <br>
+                Kmren juga saya ada luka bengkak bernanah, saya usap sedikit, jadi lebih enak juga
+                <span class="cadar-time">20.26</span>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer" id="kontak">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <img src="logo.jpeg" alt="Logo Gerai Shofi Syar'i">
+                <p>
+                    Gerai Shofi Syar'i menyediakan cadar berkualitas, risol enak,
+                    dan obat herbal alami untuk kebutuhan keluarga Anda.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Menu</h4>
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#produk">Produk</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+
+            <div class="footer-kontak">
+                <h4>Kontak</h4>
+                <p>📍 Jl.Murjaya No.8 (lantai 2) rt:02,rw:04,pondok belimbing,Jurang Mangu Barat, Tangerang Selatan</p>
+                <p>📞 WhatsApp: 081398302937</p>
+                <p>⏰ 24 jam-buka</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Gerai Shofi Syar'i • All Rights Reserved
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6281398302937" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+
+        const navItems = navLinks.querySelectorAll("a");
+        navItems.forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+            });
+        });
+
+    </script>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        const animatedSections = document.querySelectorAll('.animate');
+        animatedSections.forEach(sec => observer.observe(sec));
+
+        const staggerItems = document.querySelectorAll('.stagger');
+
+        staggerItems.forEach((item, index) => {
+            const staggerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            entry.target.classList.add('show');
+                        }, index * 120);
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            staggerObserver.observe(item);
+        });
+    </script>
+    <script>
+        const faders = document.querySelectorAll('.fade-up');
+
+        window.addEventListener('scroll', () => {
+            faders.forEach(el => {
+                const pos = el.getBoundingClientRect().top;
+                const screen = window.innerHeight;
+
+                if (pos < screen - 100) {
+                    el.classList.add('show');
+                }
+            });
+        });
+    </script>
+</body>
